@@ -8,7 +8,7 @@ const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-
 
 const title = `${person.name}, ${person.title}`;
 const description =
-  'Technical lead at Bristlecone. Led the migration of Experian’s fraud detection platform to AWS, and built SEPA Instant payment processing for European banks.';
+  'Solution architect at Bristlecone. Led the migration of Experian’s fraud detection platform to AWS, and built SEPA Instant payment processing for European banks.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -22,7 +22,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: person.name,
-  jobTitle: 'Technical Lead',
+  jobTitle: person.title,
   worksFor: { '@type': 'Organization', name: 'Bristlecone' },
   url: siteUrl,
   sameAs: [person.linkedin, person.github],

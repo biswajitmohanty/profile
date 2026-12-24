@@ -3,7 +3,7 @@ import CareerBar from '@/components/CareerBar';
 import ContactForm from '@/components/ContactForm';
 import TenSeconds from '@/components/TenSeconds';
 import ThemeToggle from '@/components/ThemeToggle';
-import { experience, person, projects, services, showContactForm, skills } from '@/data/portfolio';
+import { education, experience, person, services, showContactForm, skills } from '@/data/portfolio';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
@@ -12,8 +12,6 @@ const nav = [
   { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },
 ];
-
-const resumeHref = `mailto:${person.email}?subject=${encodeURIComponent('Resume request')}`;
 
 const monthYear = (date: string) =>
   new Date(`${date}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -38,6 +36,45 @@ function ReleaseCycle() {
       </div>
       <figcaption className="mt-4 text-lg">
         The CI/CD pipelines I built in Jenkins at Bristlecone cut the release cycle from 10 days to 2.
+      </figcaption>
+    </figure>
+  );
+}
+
+function Numbers({ items }: { items: [string, string][] }) {
+  return (
+    <dl className="mt-8">
+      {items.map(([value, label]) => (
+        <div key={label} className="flex flex-row-reverse flex-wrap-reverse items-baseline justify-end gap-x-6 border-t border-line py-4">
+          <dt className="text-lg">{label}</dt>
+          <dd className="figure-number w-24 sm:!text-5xl md:w-32">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function ProxyRouting() {
+  const box = 'flex items-center p-2 text-sm font-semibold [overflow-wrap:anywhere] sm:p-4 sm:text-lg';
+  const line = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, vectorEffect: 'non-scaling-stroke' as const };
+  return (
+    <figure>
+      <div className="grid h-40 grid-cols-[1fr_1.5rem_1fr_1.5rem_1.4fr] sm:h-52 sm:grid-cols-[1fr_5rem_1fr_5rem_1.4fr]" aria-hidden="true">
+        <div className={`${box} my-auto h-20 bg-empty sm:h-24`}>Clients</div>
+        <svg className="size-full text-muted" viewBox="0 0 10 100" preserveAspectRatio="none">
+          <path d="M0 50H10" {...line} />
+        </svg>
+        <div className={`${box} my-auto h-20 bg-sun text-on-sun sm:h-24`}>Proxy service</div>
+        <svg className="size-full text-muted" viewBox="0 0 10 100" preserveAspectRatio="none">
+          <path d="M0 50H5M10 23H5V77H10" {...line} />
+        </svg>
+        <div className="grid grid-rows-2 gap-2">
+          <div className={`${box} bg-empty`}>Old application</div>
+          <div className={`${box} bg-empty`}>New application on AWS</div>
+        </div>
+      </div>
+      <figcaption className="mt-4 text-lg">
+        Every client request went through the proxy, which sent it to the old application or the new one.
       </figcaption>
     </figure>
   );
@@ -85,7 +122,7 @@ export default function Home() {
             {person.name} builds payment and fraud detection systems.
           </h1>
           <p className="mt-6 max-w-[60ch] text-lg text-muted sm:text-xl">
-            I’m a technical lead at Bristlecone, where I led the migration of Experian’s fraud detection platform to
+            I’m a solution architect at Bristlecone, where I led the migration of Experian’s fraud detection platform to
             AWS. Earlier, at HCL, I built SEPA Instant payment processing for European banks.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -98,27 +135,25 @@ export default function Home() {
         </section>
 
         <section id="work" aria-label="Work" className="wrap space-y-24 sm:space-y-36">
-          <article className="grid gap-8 md:grid-cols-2 md:gap-12">
-            <div>
-              <h2 className="title">Experian’s fraud detection platform, moved to AWS</h2>
-              <p className="mt-3 text-muted">Bristlecone, technical lead</p>
+          <article>
+            <div className="grid gap-8 md:grid-cols-2 md:gap-12">
+              <div>
+                <h2 className="title">Experian’s fraud detection platform, moved to AWS</h2>
+                <p className="mt-3 text-muted">Bristlecone</p>
+              </div>
+              <div>
+                <p className="text-lg">
+                  I led the migration of the platform to a cloud-native architecture on AWS, and built its Angular front end.
+                </p>
+                <p className="mt-4 text-lg">
+                  The decision that mattered most was to put a proxy service in front of the platform and route client
+                  requests through it. That gave us control over how clients moved from the old application to the new one.
+                </p>
+                <Numbers items={[['30%', 'less deployment time']]} />
+              </div>
             </div>
-            <div>
-              <p className="text-lg">
-                I led the migration of the platform to a cloud-native architecture on AWS. It came out easier to scale
-                and faster to deploy.
-              </p>
-              <dl className="mt-8">
-                {[
-                  ['40%', 'better scalability'],
-                  ['30%', 'less deployment time'],
-                ].map(([value, label]) => (
-                  <div key={label} className="flex flex-row-reverse flex-wrap-reverse items-baseline justify-end gap-x-6 border-t border-line py-4">
-                    <dt className="text-lg">{label}</dt>
-                    <dd className="figure-number w-24 sm:!text-5xl md:w-32">{value}</dd>
-                  </div>
-                ))}
-              </dl>
+            <div className="mt-12">
+              <ProxyRouting />
             </div>
           </article>
 
@@ -126,7 +161,7 @@ export default function Home() {
             <div className="grid gap-8 md:grid-cols-2 md:gap-12">
               <div>
                 <h2 className="title">Instant payments for European banks</h2>
-                <p className="mt-3 text-muted">HCL Technologies, senior developer</p>
+                <p className="mt-3 text-muted">HCL Technologies</p>
               </div>
               <p className="text-lg">
                 SEPA Instant moves euros between banks in about ten seconds, at any hour of any day. I developed and
@@ -136,6 +171,26 @@ export default function Home() {
             </div>
             <div className="mt-12">
               <TenSeconds />
+            </div>
+          </article>
+
+          <article className="grid gap-8 md:grid-cols-2 md:gap-12">
+            <div>
+              <h2 className="title">A faster supply chain planning dashboard</h2>
+              <p className="mt-3 text-muted">Bristlecone</p>
+            </div>
+            <div>
+              <p className="text-lg">
+                I architected the pipeline that takes SAP IBP planning data into a versioned data model on SAP HANA
+                Cloud, at more than 200,000 rows per snapshot. A caching layer on FastAPI and LangGraph serves it to
+                planners, and warms the cache before they ask.
+              </p>
+              <Numbers
+                items={[
+                  ['4.5 s', 'less waiting per interaction, at best'],
+                  ['17', 'KPI tables computed ahead of time'],
+                ]}
+              />
             </div>
           </article>
         </section>
@@ -157,20 +212,11 @@ export default function Home() {
               </li>
             ))}
           </ol>
-          <a href={resumeHref} className="link inline-block py-3 text-lg font-semibold">Request my resume</a>
-        </section>
-
-        <section className="wrap pt-24">
-          <h2 className="subtitle">Projects</h2>
-          <ul className="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-2">
-            {projects.map((project) => (
-              <li key={project.title}>
-                <h3 className="font-semibold">{project.title}</h3>
-                <p>{project.description}</p>
-                <p className="text-muted">{project.tech}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="grid gap-x-12 gap-y-4 border-t border-line py-7 md:grid-cols-2">
+            <h3 className="text-xl font-semibold">Education</h3>
+            <p>{education.degree}, {education.year}<br />{education.school}</p>
+          </div>
+          <a href={person.resume} download className="link inline-block py-3 text-lg font-semibold">Download my resume (PDF)</a>
         </section>
 
         <section className="wrap grid gap-x-12 gap-y-16 py-24 sm:pb-32 md:grid-cols-2">
@@ -189,7 +235,7 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap gap-x-8">
             <a href={person.linkedin} className="py-3 underline underline-offset-4">LinkedIn</a>
             <a href={person.github} className="py-3 underline underline-offset-4">GitHub</a>
-            <a href={resumeHref} className="py-3 underline underline-offset-4">Request my resume</a>
+            <a href={person.resume} download className="py-3 underline underline-offset-4">Resume (PDF)</a>
           </div>
         </div>
       </footer>

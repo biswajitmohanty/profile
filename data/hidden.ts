@@ -1,43 +1,5 @@
-// Content for the sections taken off the page. Nothing imports this file.
-// The old components: git show 4b57013:components/sections/Blog.tsx (and Testimonials.tsx)
-export const testimonials = [
-  {
-    name: 'Rajesh Kumar',
-    role: 'Engineering Manager, HCL Technologies',
-    content:
-      'Biswajit consistently delivers beyond expectations. His ability to architect complex microservices systems while keeping the team aligned is exceptional. The SEPA payment platform he built handles millions of transactions flawlessly.',
-    avatar: 'RK',
-  },
-  {
-    name: 'Sarah Mitchell',
-    role: 'Product Director, European Banking Client',
-    content:
-      'Working with Biswajit transformed our payment infrastructure. He reduced our deployment time by 80% and brought a level of technical rigor that elevated the entire team. Highly recommended.',
-    avatar: 'SM',
-  },
-  {
-    name: 'Anil Sharma',
-    role: 'CTO, Bristlecone',
-    content:
-      'Biswajit is one of the most technically sound engineers I have worked with. His fraud detection system for Experian was delivered on time and significantly reduced our incident rate by 25%.',
-    avatar: 'AS',
-  },
-  {
-    name: 'Priya Nair',
-    role: 'Tech Lead, Cognizant',
-    content:
-      'His full-stack expertise and attention to code quality are remarkable. He mentors junior developers effectively and always brings innovative solutions to complex problems.',
-    avatar: 'PN',
-  },
-  {
-    name: 'David Chen',
-    role: 'Startup Founder',
-    content:
-      'Biswajit helped us architect our SaaS platform from scratch. His cloud-native approach gave us the scalability we needed to grow from 100 to 10,000 users without any infrastructure issues.',
-    avatar: 'DC',
-  },
-];
-
+// Text for the hidden blog section. Nothing imports this file.
+// The old component: git show 4b57013:components/sections/Blog.tsx
 export const blogPosts = [
   {
     id: 1,

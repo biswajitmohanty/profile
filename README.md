@@ -17,9 +17,10 @@ npm run lint
 
 | To change | Edit |
 |---|---|
-| Links, jobs, projects, skills, services | `data/portfolio.ts` |
-| Headline and the two case studies | `app/page.tsx` |
+| Links, jobs, education, skills, services | `data/portfolio.ts` |
+| Headline and the three case studies | `app/page.tsx` |
 | Colours | the variables at the top of `app/globals.css` |
+| Resume download | replace `public/Biswajit-Mohanty-resume.pdf` |
 | Link preview image | `app/opengraph-image.tsx` |
 
 The career bar is drawn from the job dates in `data/portfolio.ts`. The length of the current job updates on each deploy.
@@ -37,7 +38,7 @@ Copy `.env.example` to `.env.local`, and set the same values in Vercel. All are 
 ## Hidden for now
 
 - **Contact form:** set `showContactForm` to `true` in `data/portfolio.ts`. Until then `/api/contact` returns 404. Add a rate limit in the Vercel Firewall before turning it on.
-- **Blog and testimonials:** the text is in `data/hidden.ts`.
+- **Blog:** the text is in `data/hidden.ts`.
 
 ## License
 
