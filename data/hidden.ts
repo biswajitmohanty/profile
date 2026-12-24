@@ -1,4 +1,5 @@
 // Content for the sections taken off the page. Nothing imports this file.
+// The old components: git show 4b57013:components/sections/Blog.tsx (and Testimonials.tsx)
 export const testimonials = [
   {
     name: 'Rajesh Kumar',
@@ -111,4 +112,3 @@ export const blogPosts = [
     featured: false,
   },
 ];
-

@@ -4,31 +4,32 @@
 
 @layer base {
   :root {
-    color-scheme: light;
-    --bg: #ffffff;
-    --ink: #131a33;
-    --muted: #545b75;
-    --line: #d9dce6;
-    --empty: #e9ebf2;
-    --sun: #ffb81c;
-    --on-sun: #131a33;
-  }
-  html.dark {
     color-scheme: dark;
     --bg: #12172a;
     --ink: #f2f3f8;
     --muted: #a9afc6;
-    --line: #2e3553;
-    --empty: #232a45;
+    --line: #343c5e;
+    --empty: #343d63;
+    --sun: #ffb81c;
+    --on-sun: #131a33;
+  }
+  html.light {
+    color-scheme: light;
+    --bg: #ffffff;
+    --ink: #131a33;
+    --muted: #545b75;
+    --line: #d5d9e6;
+    --empty: #d5d9e6;
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
   }
   body {
     @apply bg-bg text-ink antialiased;
   }
   h1, h2, h3 {
+    overflow-wrap: anywhere;
     text-wrap: balance;
   }
   p, li {
@@ -48,8 +49,22 @@
 }
 
 @layer components {
+  .title {
+    @apply text-3xl font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[2.5rem];
+  }
+  .subtitle {
+    @apply text-2xl font-semibold tracking-[-0.01em];
+  }
+  .figure-number {
+    @apply text-[2rem] font-semibold leading-none tracking-[-0.03em] tabular-nums sm:text-7xl;
+    font-stretch: 112%;
+  }
+  .cells {
+    @apply grid grid-cols-10 gap-1 sm:gap-2;
+    forced-color-adjust: none;
+  }
   .wrap {
-    @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8 min-[1600px]:max-w-[1360px];
   }
   .link {
     @apply underline decoration-sun decoration-2 underline-offset-4 hover:decoration-ink;
@@ -67,7 +82,8 @@
   to { background-color: var(--empty); }
 }
 .fill {
-  animation: fill 10s linear forwards;
+  transform-origin: left;
+  animation: fill 1s linear both;
 }
 @keyframes fill {
   from { transform: scaleX(0); }
@@ -77,4 +93,13 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .drain { animation: none; }
+  .fill { animation-timing-function: step-end; }
+}
+
+.on-sun :focus-visible {
+  outline-color: var(--on-sun);
+}
+.on-sun ::selection {
+  background: var(--on-sun);
+  color: var(--sun);
 }

@@ -8,13 +8,12 @@ const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-
 
 const title = `${person.name}, ${person.title}`;
 const description =
-  'Technical lead moving payment and fraud detection systems to the cloud. Java, Spring Boot, React and AWS, since 2015.';
+  'Technical lead at Bristlecone. Led the migration of Experian’s fraud detection platform to AWS, and built SEPA Instant payment processing for European banks.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
-  alternates: { canonical: '/' },
   openGraph: { type: 'website', url: '/', title, description, siteName: person.name },
   twitter: { card: 'summary_large_image', title, description },
 };
@@ -30,7 +29,7 @@ const jsonLd = {
   address: { '@type': 'PostalAddress', addressCountry: 'IN' },
 };
 
-const themeScript = `(function(){var t;try{t=localStorage.getItem('portfolio-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.classList.add(t)})()`;
+const themeScript = `(function(){var t;try{t=localStorage.getItem('portfolio-theme')}catch(e){}document.documentElement.classList.add(t==='light'?'light':'dark')})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -38,6 +37,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <noscript>
+          <style>{'.needs-js { display: none !important }'}</style>
+        </noscript>
       </head>
       <body className="font-sans">
         {children}

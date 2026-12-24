@@ -1,7 +1,11 @@
+import type { Metadata } from 'next';
+import CareerBar from '@/components/CareerBar';
 import ContactForm from '@/components/ContactForm';
 import TenSeconds from '@/components/TenSeconds';
 import ThemeToggle from '@/components/ThemeToggle';
 import { experience, person, projects, services, showContactForm, skills } from '@/data/portfolio';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const nav = [
   { label: 'Work', href: '#work' },
@@ -11,22 +15,47 @@ const nav = [
 
 const resumeHref = `mailto:${person.email}?subject=${encodeURIComponent('Resume request')}`;
 
+const monthYear = (date: string) =>
+  new Date(`${date}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+
 function ReleaseCycle() {
   return (
     <figure>
-      <div className="flex gap-1 sm:gap-2" aria-hidden="true">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-2" aria-hidden="true">
+        <p className="figure-number">2 days</p>
+        <p className="figure-number text-muted">
+          <span className="text-lg font-normal tracking-normal sm:text-xl">down from </span>10
+        </p>
+      </div>
+      <div className="cells" aria-hidden="true">
         {Array.from({ length: 10 }, (_, i) => (
           <div
             key={i}
-            className={`h-24 flex-1 sm:h-40 ${i < 2 ? 'bg-sun' : 'drain bg-empty'}`}
-            style={i < 2 ? undefined : { animationDelay: `${0.5 + (9 - i) * 0.12}s` }}
+            className={`h-16 sm:h-24 ${i < 2 ? 'bg-sun' : 'drain bg-empty'}`}
+            style={i < 2 ? undefined : { animationDelay: `${0.6 + (9 - i) * 0.12}s` }}
           />
         ))}
       </div>
       <figcaption className="mt-4 text-lg">
-        Releases at Bristlecone took 10 days. They now take <strong>2</strong>.
+        The CI/CD pipelines I built in Jenkins at Bristlecone cut the release cycle from 10 days to 2.
       </figcaption>
     </figure>
+  );
+}
+
+function Definitions({ title, items }: { title: string; items: { term: string; detail: string }[] }) {
+  return (
+    <div>
+      <h2 className="subtitle">{title}</h2>
+      <dl className="mt-6 space-y-4">
+        {items.map(({ term, detail }) => (
+          <div key={term}>
+            <dt className="font-semibold">{term}</dt>
+            <dd className="text-muted">{detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }
 
@@ -36,170 +65,131 @@ export default function Home() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-20 focus:bg-sun focus:p-3 focus:text-on-sun">
         Skip to content
       </a>
-      <header className="sticky top-0 z-10 bg-bg">
-        <div className="wrap flex h-16 items-center justify-between gap-4">
-          <a href="#main" className="font-semibold">
-            <span className="hidden sm:inline">{person.name}</span>
-            <span className="sm:hidden" aria-label={person.name}>Biswajit</span>
-          </a>
-          <nav aria-label="Main" className="flex items-center gap-4 sm:gap-7">
+      <header className="z-10 bg-bg sm:sticky sm:top-0">
+        <div className="wrap flex min-h-16 flex-wrap items-center justify-between gap-x-4">
+          <a href="#main" className="hidden py-3 font-semibold sm:block">{person.name}</a>
+          <nav aria-label="Main" className="flex flex-1 flex-wrap items-center gap-x-5 sm:flex-none sm:gap-x-7">
             {nav.map((item) => (
               <a key={item.href} href={item.href} className="py-3 decoration-sun decoration-2 underline-offset-4 hover:underline">
                 {item.label}
               </a>
             ))}
-            <ThemeToggle />
+            <span className="ml-auto"><ThemeToggle /></span>
           </nav>
         </div>
       </header>
 
       <main id="main">
-        <section className="wrap pb-20 pt-12 sm:pb-28 sm:pt-20">
-          <h1 className="max-w-[20ch] text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
-            Biswajit Mohanty moves payment and fraud systems to the cloud.
+        <section className="wrap pb-24 pt-10 sm:pb-40 sm:pt-16">
+          <h1 className="max-w-[19ch] text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-6xl lg:text-7xl min-[1600px]:text-[5.5rem]">
+            {person.name} builds payment and fraud detection systems.
           </h1>
-          <p className="mt-6 max-w-[56ch] text-lg text-muted sm:text-xl">
-            I’m a technical lead and full-stack architect in India. I lead 12 engineers at Bristlecone and have been
-            building with Java, Spring Boot, React and AWS since 2015.
+          <p className="mt-6 max-w-[60ch] text-lg text-muted sm:text-xl">
+            I’m a technical lead at Bristlecone, where I led the migration of Experian’s fraud detection platform to
+            AWS. Earlier, at HCL, I built SEPA Instant payment processing for European banks.
           </p>
-          <div className="mt-8 flex gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <a href="#work" className="button bg-ink text-bg">See my work</a>
             <a href={`mailto:${person.email}`} className="button border-2 border-ink">Email me</a>
           </div>
-          <div className="mt-16 sm:mt-20">
+          <div className="mt-14 sm:mt-16">
             <ReleaseCycle />
           </div>
         </section>
 
-        <section id="work" className="wrap py-16 sm:py-24">
-          <h2 className="text-3xl font-semibold tracking-[-0.02em] sm:text-5xl">Work</h2>
-
-          <article className="mt-12 grid gap-8 lg:grid-cols-2 lg:gap-16">
+        <section id="work" aria-label="Work" className="wrap space-y-24 sm:space-y-36">
+          <article className="grid gap-8 md:grid-cols-2 md:gap-12">
             <div>
-              <h3 className="text-2xl font-semibold">Experian fraud detection, moved to AWS</h3>
-              <p className="mt-1 text-muted">Bristlecone, 2022 to now</p>
-              <p className="mt-5 text-lg">
-                I led the migration of a fraud detection platform to a cloud-native architecture on AWS, and designed
-                the microservices that handle its high-volume financial transactions under security and compliance
-                controls.
-              </p>
-              <p className="mt-4 text-lg">
-                Jenkins pipelines took over the releases. Splunk and CloudWatch monitoring brought production
-                incidents down.
-              </p>
+              <h2 className="title">Experian’s fraud detection platform, moved to AWS</h2>
+              <p className="mt-3 text-muted">Bristlecone, technical lead</p>
             </div>
-            <dl className="grid content-start gap-6">
-              {[
-                ['40%', 'better scalability', 40],
-                ['30%', 'less deployment time', 30],
-                ['25%', 'fewer production incidents', 25],
-              ].map(([value, label, width]) => (
-                <div key={label} className="flex flex-col">
-                  <dt className="order-2 mt-2 text-muted">{label}</dt>
-                  <dd>
-                    <span className="text-4xl font-semibold tracking-[-0.02em]">{value}</span>
-                    <span className="mt-2 block h-3 bg-empty" aria-hidden="true">
-                      <span className="block h-full bg-sun" style={{ width: `${width}%` }} />
-                    </span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <div>
+              <p className="text-lg">
+                I led the migration of the platform to a cloud-native architecture on AWS. It came out easier to scale
+                and faster to deploy.
+              </p>
+              <dl className="mt-8">
+                {[
+                  ['40%', 'better scalability'],
+                  ['30%', 'less deployment time'],
+                ].map(([value, label]) => (
+                  <div key={label} className="flex flex-row-reverse flex-wrap-reverse items-baseline justify-end gap-x-6 border-t border-line py-4">
+                    <dt className="text-lg">{label}</dt>
+                    <dd className="figure-number w-24 sm:!text-5xl md:w-32">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </article>
 
-          <article className="mt-20 grid gap-8 sm:mt-28 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <h3 className="text-2xl font-semibold">SEPA Instant payments for European banks</h3>
-              <p className="mt-1 text-muted">HCL Technologies, 2018 to 2020</p>
-              <p className="mt-5 text-lg">
-                Instant euro transfers are meant to land within ten seconds, at any hour of any day. I built and
-                maintained the systems that process them, tuned the backend for latency, and secured the transaction
-                flow with OAuth2 and encryption to European payment regulations.
+          <article>
+            <div className="grid gap-8 md:grid-cols-2 md:gap-12">
+              <div>
+                <h2 className="title">Instant payments for European banks</h2>
+                <p className="mt-3 text-muted">HCL Technologies, senior developer</p>
+              </div>
+              <p className="text-lg">
+                SEPA Instant moves euros between banks in about ten seconds, at any hour of any day. I developed and
+                maintained the systems that process those transfers: real-time backend logic tuned for low latency,
+                OAuth2 authentication, and encryption in line with European payment regulations.
               </p>
             </div>
-            <TenSeconds />
-          </article>
-
-          <article className="mt-20 sm:mt-28">
-            <h3 className="text-2xl font-semibold">A platform for breaking things before production does</h3>
-            <p className="mt-1 text-muted">Perforator, 2020 to 2022</p>
-            <p className="mt-5 max-w-[65ch] text-lg">
-              I led end-to-end development of a performance testing platform that simulates heavy traffic and shows
-              where a system gives way. Spring Boot services feed live performance charts, and automated Jenkins
-              workflows cut manual deployment effort by 40%.
-            </p>
+            <div className="mt-12">
+              <TenSeconds />
+            </div>
           </article>
         </section>
 
-        <section id="experience" className="wrap py-16 sm:py-24">
-          <h2 className="text-3xl font-semibold tracking-[-0.02em] sm:text-5xl">Experience</h2>
+        <section id="experience" className="wrap pt-24 sm:pt-40">
+          <h2 className="title mb-10">Experience</h2>
+          <CareerBar />
           <ol className="mt-10">
             {experience.map((job) => (
-              <li key={job.company} className="grid gap-x-8 gap-y-2 border-t border-line py-7 sm:grid-cols-[9rem_1fr_2fr]">
-                <p className="tabular-nums text-muted">{job.start} to {job.end.toLowerCase()}</p>
-                <h3>
-                  <span className="block text-lg font-semibold">{job.company}</span>
-                  <span className="text-muted">{job.role}</span>
-                </h3>
-                <ul className="mt-2 space-y-2 sm:mt-0">
+              <li key={job.company} className="grid gap-x-12 gap-y-4 border-t border-line py-7 md:grid-cols-2">
+                <div>
+                  <h3 className="text-xl font-semibold">{job.company}</h3>
+                  <p>{job.role}</p>
+                  <p className="text-muted">{monthYear(job.start)} to {job.end ? monthYear(job.end) : 'now'}</p>
+                </div>
+                <ul className="space-y-2">
                   {job.points.map((point) => <li key={point}>{point}</li>)}
                 </ul>
               </li>
             ))}
           </ol>
-          <a href={resumeHref} className="link mt-4 inline-block py-2 text-lg font-semibold">Request my resume</a>
+          <a href={resumeHref} className="link inline-block py-3 text-lg font-semibold">Request my resume</a>
         </section>
 
-        <section className="wrap py-16 sm:py-24">
-          <h2 className="text-3xl font-semibold tracking-[-0.02em] sm:text-5xl">Projects</h2>
-          <ul className="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="wrap pt-24">
+          <h2 className="subtitle">Projects</h2>
+          <ul className="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-2">
             {projects.map((project) => (
               <li key={project.title}>
-                <h3 className="text-xl font-semibold">{project.title}</h3>
-                <p className="mt-2">{project.description}</p>
-                <p className="mt-2 text-muted">{project.tech}</p>
+                <h3 className="font-semibold">{project.title}</h3>
+                <p>{project.description}</p>
+                <p className="text-muted">{project.tech}</p>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="wrap grid gap-16 py-16 sm:py-24 lg:grid-cols-2">
-          <div>
-            <h2 className="text-3xl font-semibold tracking-[-0.02em]">Skills</h2>
-            <dl className="mt-8 space-y-5">
-              {skills.map((skill) => (
-                <div key={skill.area}>
-                  <dt className="font-semibold">{skill.area}</dt>
-                  <dd className="text-muted">{skill.items}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div>
-            <h2 className="text-3xl font-semibold tracking-[-0.02em]">Services</h2>
-            <dl className="mt-8 space-y-5">
-              {services.map((service) => (
-                <div key={service.title}>
-                  <dt className="font-semibold">{service.title}</dt>
-                  <dd className="text-muted">{service.description}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+        <section className="wrap grid gap-x-12 gap-y-16 py-24 sm:pb-32 md:grid-cols-2">
+          <Definitions title="Skills" items={skills.map((s) => ({ term: s.area, detail: s.items }))} />
+          <Definitions title="What I can help with" items={services.map((s) => ({ term: s.title, detail: s.description }))} />
         </section>
       </main>
 
-      <footer id="contact" className="mt-16 bg-sun text-on-sun">
-        <div className="wrap py-16 sm:py-24">
-          <h2 className="text-3xl font-semibold tracking-[-0.02em] sm:text-5xl">Email is the best way to reach me.</h2>
-          <a href={`mailto:${person.email}`} className="mt-6 inline-block break-all text-lg font-semibold underline decoration-2 underline-offset-4 sm:text-2xl">
+      <footer id="contact" className="on-sun bg-sun text-on-sun">
+        <div className="wrap py-14 sm:py-20">
+          <h2 className="title">Get in touch</h2>
+          <a href={`mailto:${person.email}`} className="mt-4 inline-block py-2 text-lg font-semibold underline decoration-2 underline-offset-4 [overflow-wrap:anywhere] sm:text-3xl">
             {person.email}
           </a>
           {showContactForm && <div className="mt-10 max-w-xl"><ContactForm /></div>}
-          <div className="mt-12 flex flex-wrap gap-x-8 gap-y-2">
-            <a href={person.linkedin} className="py-2 underline underline-offset-4">LinkedIn</a>
-            <a href={person.github} className="py-2 underline underline-offset-4">GitHub</a>
-            <a href={resumeHref} className="py-2 underline underline-offset-4">Request my resume</a>
+          <div className="mt-8 flex flex-wrap gap-x-8">
+            <a href={person.linkedin} className="py-3 underline underline-offset-4">LinkedIn</a>
+            <a href={person.github} className="py-3 underline underline-offset-4">GitHub</a>
+            <a href={resumeHref} className="py-3 underline underline-offset-4">Request my resume</a>
           </div>
         </div>
       </footer>
