@@ -1,120 +1,50 @@
 import type { Metadata } from 'next';
-import { Inter, Fira_Code } from 'next/font/google';
+import { Archivo } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
-import ThemeProvider from '@/components/ui/ThemeProvider';
+import { person, siteUrl } from '@/data/portfolio';
 import './globals.css';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' });
 
-const firaCode = Fira_Code({
-  subsets: ['latin'],
-  variable: '--font-fira-code',
-  display: 'swap',
-});
+const title = `${person.name}, ${person.title}`;
+const description =
+  'Solution architect at Bristlecone. Led the migration of Experian’s fraud detection platform to AWS, and built SEPA Instant payment processing for European banks.';
 
 export const metadata: Metadata = {
-  title: 'Biswajit Mohanty | Technical Lead & Full-Stack Architect',
-  description:
-    'Technical Lead and Full-Stack Architect with 10+ years of experience building scalable enterprise solutions. Expert in Java, Spring Boot, React, AWS, and microservices architecture.',
-  keywords: [
-    'Biswajit Mohanty',
-    'Technical Lead',
-    'Full-Stack Architect',
-    'Java Developer',
-    'Spring Boot',
-    'React',
-    'AWS',
-    'Microservices',
-    'Software Engineer',
-    'India',
-  ],
-  authors: [{ name: 'Biswajit Mohanty' }],
-  creator: 'Biswajit Mohanty',
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://biswajitmohanty.dev',
-    title: 'Biswajit Mohanty | Technical Lead & Full-Stack Architect',
-    description:
-      'Technical Lead and Full-Stack Architect with 10+ years of experience building scalable enterprise solutions.',
-    siteName: 'Biswajit Mohanty Portfolio',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Biswajit Mohanty | Technical Lead & Full-Stack Architect',
-    description:
-      'Technical Lead and Full-Stack Architect with 10+ years of experience building scalable enterprise solutions.',
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  openGraph: { type: 'website', url: '/', title, description, siteName: person.name },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Biswajit Mohanty',
-  jobTitle: 'Technical Lead / Full-Stack Architect',
-  email: 'biswajit.fullstackdev@gmail.com',
-  url: 'https://biswajitmohanty.dev',
-  sameAs: ['https://linkedin.com/in/biswajit01'],
-  knowsAbout: [
-    'Java',
-    'Spring Boot',
-    'React',
-    'AWS',
-    'Microservices',
-    'Cloud Architecture',
-    'Full-Stack Development',
-  ],
-  worksFor: {
-    '@type': 'Organization',
-    name: 'HCL Technologies',
-  },
-  address: {
-    '@type': 'PostalAddress',
-    addressCountry: 'IN',
-  },
+  name: person.name,
+  jobTitle: person.title,
+  worksFor: { '@type': 'Organization', name: 'Bristlecone' },
+  url: siteUrl,
+  sameAs: [person.linkedin, person.github],
+  address: { '@type': 'PostalAddress', addressCountry: 'IN' },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const themeScript = `(function(){var t;try{t=localStorage.getItem('portfolio-theme')}catch(e){}document.documentElement.classList.add(t==='light'?'light':'dark')})()`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${firaCode.variable}`} suppressHydrationWarning>
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <head>
-        {/* Prevent flash of unstyled content — set theme class before React hydrates */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){var t=localStorage.getItem('portfolio-theme')||'dark';document.documentElement.classList.add(t);})();`,
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <noscript>
+          <style>{'.needs-js { display: none !important }'}</style>
+        </noscript>
       </head>
-      <body className="antialiased" suppressHydrationWarning>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="font-sans">
+        {children}
+        {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
       </body>
-      {process.env.NEXT_PUBLIC_GA_ID && (
-        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
-      )}
     </html>
   );
 }
